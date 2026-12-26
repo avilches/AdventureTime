@@ -100,11 +100,31 @@ body {
 
 /* ─────────── cabecera ─────────── */
 .masthead { padding: 40px 0 26px; }
+.masttop {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 8px 16px; flex-wrap: wrap; margin: 0 0 10px;
+}
 .eyebrow {
   font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
   color: var(--ink-3); margin: 0 0 10px;
 }
+.masttop .eyebrow { margin: 0; }
+/* selector de idioma: mismo lenguaje visual que los interruptores de la lista */
+.lang {
+  display: inline-flex; align-items: center; gap: 0; flex: none;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); padding: 2px;
+}
+.lang button {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10.5px; font-weight: 600; letter-spacing: .08em;
+  border: 0; background: none; color: var(--ink-3);
+  padding: 3px 10px; border-radius: 999px; cursor: pointer; line-height: 1.4;
+}
+.lang button:hover { color: var(--ink); }
+.lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lang button[aria-pressed="true"] { background: var(--accent); color: var(--ground); }
 h1 {
   font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   font-optical-sizing: auto;
@@ -487,9 +507,15 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 <div class="wrap">
 
   <header class="masthead">
-    <p class="eyebrow">280 episodios · 3 sistemas de nota · 5 listas de la comunidad · 1.143 pasajes de cronología</p>
-    <h1>Qué ver de <em>Adventure Time</em></h1>
-    <p class="lede">Cada episodio con su nota de <strong>IMDb</strong>, la de la comunidad de
+    <div class="masttop">
+      <p class="eyebrow" data-i18n="eyebrow">280 episodios · 3 sistemas de nota · 5 listas de la comunidad · 1.143 pasajes de cronología</p>
+      <div class="lang" id="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="es" lang="es" aria-pressed="true" title="Español">ES</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
+      </div>
+    </div>
+    <h1 data-i18n-html="h1">Qué ver de <em>Adventure Time</em></h1>
+    <p class="lede" data-i18n-html="lede">Cada episodio con su nota de <strong>IMDb</strong>, la de la comunidad de
       <strong>seriesgraph</strong> y el puesto que le dio el <strong>ranking de Overly Animated</strong>,
       las tres llevadas a una misma escala sobre 5. Al lado, quién lo recomienda y por qué:
       cinco listas distintas de r/adventuretime, contadas por separado para que se vea
@@ -502,8 +528,8 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 
   <section class="mapsec">
     <div class="sechead">
-      <h2>Las diez temporadas</h2>
-      <p>Un cuadro por episodio, más oscuro cuanto mejor nota. La franja dorada marca los
+      <h2 data-i18n="mapTitle">Las diez temporadas</h2>
+      <p data-i18n="mapDesc">Un cuadro por episodio, más oscuro cuanto mejor nota. La franja dorada marca los
         que la guía Fuller-Reduced llama imprescindibles, y el borde rosa lo que ya has visto.
         Pincha uno para saltar a él.</p>
     </div>
@@ -515,62 +541,62 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
       <div class="presets" id="presets"></div>
       <div class="ctlgrid" id="ctlgrid">
         <div class="ctl">
-          <label for="minScore">Nota mínima <b id="minScoreOut">0,00</b></label>
+          <label for="minScore"><span data-i18n="lblMinScore">Nota mínima</span> <b id="minScoreOut">0,00</b></label>
           <input type="range" id="minScore" min="0" max="5" step="0.05" value="0">
         </div>
         <div class="ctl">
-          <label for="scoreMode">Qué nota se mira</label>
+          <label for="scoreMode" data-i18n="lblScoreMode">Qué nota se mira</label>
           <select id="scoreMode">
-            <option value="avg">Media de las tres</option>
-            <option value="min">La más baja de las tres</option>
-            <option value="i">Solo IMDb</option>
-            <option value="sg">Solo seriesgraph</option>
-            <option value="oa">Solo Overly Animated</option>
+            <option value="avg" data-i18n="optAvg">Media de las tres</option>
+            <option value="min" data-i18n="optMin">La más baja de las tres</option>
+            <option value="i" data-i18n="optImdb">Solo IMDb</option>
+            <option value="sg" data-i18n="optSg">Solo seriesgraph</option>
+            <option value="oa" data-i18n="optOa">Solo Overly Animated</option>
           </select>
         </div>
         <div class="ctl">
-          <label for="minRecs">Lo recomiendan al menos <b id="minRecsOut">0 listas</b></label>
+          <label for="minRecs"><span data-i18n="lblMinRecs">Lo recomiendan al menos</span> <b id="minRecsOut">0 listas</b></label>
           <input type="range" id="minRecs" min="0" max="5" step="1" value="0">
         </div>
         <div class="ctl">
-          <label for="minLore">Momentos de cronología <b id="minLoreOut">ninguno</b></label>
+          <label for="minLore"><span data-i18n="lblMinLore">Momentos de cronología</span> <b id="minLoreOut">ninguno</b></label>
           <input type="range" id="minLore" min="0" max="10" step="1" value="0">
         </div>
         <div class="ctl">
-          <label for="era">Qué parte de la historia cuenta</label>
+          <label for="era" data-i18n="lblEra">Qué parte de la historia cuenta</label>
           <select id="era">
-            <option value="">Toda la cronología</option>
+            <option value="" data-i18n="optEraAll">Toda la cronología</option>
           </select>
         </div>
         <div class="ctl">
-          <label for="q">Buscar por título o por lore</label>
-          <input type="search" id="q" placeholder="Simon, Lich, Mushroom War…" autocomplete="off">
+          <label for="q" data-i18n="lblQ">Buscar por título o por lore</label>
+          <input type="search" id="q" placeholder="Simon, Lich, Mushroom War…" data-i18n-placeholder="qPlaceholder" autocomplete="off">
         </div>
         <div class="ctl shieldctl" style="grid-column: 1 / -1">
-          <label>Nunca se descartan <b id="protOut">167 episodios</b></label>
+          <label><span data-i18n="lblProt">Nunca se descartan</span> <b id="protOut">173 episodios</b></label>
           <div class="toggles" id="protChips"></div>
           <div class="toggles" style="margin-top: 2px">
             <span class="inline">
-              Los que salgan en
+              <span data-i18n="protLoreBefore">Los que salgan en</span>
               <input type="range" id="protLore" min="0" max="10" step="1" value="3">
-              <b id="protLoreOut">3 momentos</b> o más de la cronología
+              <span><b id="protLoreOut">3 momentos</b> <span data-i18n="protLoreAfter">o más de la cronología</span></span>
             </span>
           </div>
         </div>
         <div class="ctl" style="grid-column: 1 / -1">
-          <label>Atajos</label>
+          <label data-i18n="lblShortcuts">Atajos</label>
           <div class="toggles">
-            <button class="tog gold" id="tReq" aria-pressed="false">Solo imprescindibles</button>
-            <button class="tog" id="tFill" aria-pressed="false">Esconder el relleno</button>
-            <button class="tog" id="tSeen" aria-pressed="false">Esconder los vistos</button>
-            <button class="tog" id="tOpen" aria-pressed="false">Abrir todos los motivos</button>
+            <button class="tog gold" id="tReq" aria-pressed="false" data-i18n="btnReq">Solo imprescindibles</button>
+            <button class="tog" id="tFill" aria-pressed="false" data-i18n="btnFill">Esconder el relleno</button>
+            <button class="tog" id="tSeen" aria-pressed="false" data-i18n="btnSeen">Esconder los vistos</button>
+            <button class="tog" id="tOpen" aria-pressed="false" data-i18n="btnOpen">Abrir todos los motivos</button>
           </div>
         </div>
       </div>
       <div class="tally">
         <b id="nEps">280</b> <span id="nEpsLabel">episodios</span>
         <span style="color: var(--ink-3)">·</span>
-        <span id="hours">unas 52 horas</span>
+        <span id="hours">unas 57 horas</span>
         <span style="color: var(--ink-3)">·</span>
         <span id="pct">el 100 % de la serie</span>
         <span class="progress" id="progress" hidden>
@@ -578,12 +604,12 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
           <span id="progressText">0 vistos</span>
         </span>
         <span class="push">
-          <button class="linkbtn" id="copyBtn">Copiar la lista</button>
-          <button class="linkbtn" id="exportBtn">Exportar vistos</button>
-          <button class="linkbtn" id="importBtn">Importar vistos</button>
+          <button class="linkbtn" id="copyBtn" data-i18n="btnCopy">Copiar la lista</button>
+          <button class="linkbtn" id="exportBtn" data-i18n="btnExport">Exportar vistos</button>
+          <button class="linkbtn" id="importBtn" data-i18n="btnImport">Importar vistos</button>
           <input type="file" id="importFile" accept=".json" hidden>
-          <button class="linkbtn" id="clearSeen">Borrar los vistos</button>
-          <button class="linkbtn" id="resetBtn">Quitar filtros</button>
+          <button class="linkbtn" id="clearSeen" data-i18n="btnClear">Borrar los vistos</button>
+          <button class="linkbtn" id="resetBtn" data-i18n="btnReset">Quitar filtros</button>
         </span>
       </div>
     </div>
@@ -592,83 +618,84 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   <main id="list"></main>
 
   <section class="sources">
-    <div class="sechead"><h2>De dónde sale cada dato</h2></div>
+    <div class="sechead"><h2 data-i18n="srcTitle">De dónde sale cada dato</h2></div>
     <div class="srcgrid" id="srcgrid"></div>
   </section>
 
   <section class="notes">
-    <h3>Cómo leer las notas</h3>
+    <h3 data-i18n="notesScoresTitle">Cómo leer las notas</h3>
     <ul>
-      <li><b>IMDb</b> y <b>seriesgraph</b> puntúan sobre 10 y aquí aparecen divididas entre dos.
+      <li data-i18n-html="notesScores1"><b>IMDb</b> y <b>seriesgraph</b> puntúan sobre 10 y aquí aparecen divididas entre dos.
         La de IMDb sale de sus ficheros públicos, con decenas de miles de votos por episodio;
         la de seriesgraph la pone su propia comunidad, con unos cientos de votos por episodio.</li>
-      <li><b>Overly Animated</b> no puntúa: ordena los 280 episodios de mejor a peor y le da a
+      <li data-i18n-html="notesScores2"><b>Overly Animated</b> no puntúa: ordena los 280 episodios de mejor a peor y le da a
         cada uno una categoría de la A a la F. Esa letra es lo que se convierte en nota: A vale 5
-        y F vale 1. Por eso sus notas van de cinco en cinco décimas y no admiten medias tintas,
+        y F vale 1. Por eso sus notas van de uno en uno y no admiten medias tintas,
         y por eso un episodio muy querido en IMDb puede quedarse en un 3 aquí.</li>
-      <li>Las tres miden cosas distintas, así que la media de las tres es un consenso, no una
+      <li data-i18n-html="notesScores3">Las tres miden cosas distintas, así que la media de las tres es un consenso, no una
         verdad. Si quieres ser estricto, cambia arriba a <b>la más baja de las tres</b>: así solo
         pasan los episodios que le gustan a todo el mundo.</li>
-      <li>El recuento de listas cuenta <b>hilos distintos</b>, no personas. Dentro de un mismo hilo,
+      <li data-i18n-html="notesScores4">El recuento de listas cuenta <b>hilos distintos</b>, no personas. Dentro de un mismo hilo,
         varios usuarios pueden recomendar el mismo episodio y sigue contando como uno.</li>
     </ul>
 
-    <h3 style="margin-top: 22px">Si lo que buscas es la historia</h3>
+    <h3 style="margin-top: 22px" data-i18n="notesStoryTitle">Si lo que buscas es la historia</h3>
     <ul>
-      <li>La cronología de Ooo está partida en 126 <b>momentos</b>, cada uno con su fecha en el
+      <li data-i18n-html="notesStory1">La cronología de Ooo está partida en 126 <b>momentos</b>, cada uno con su fecha en el
         universo, y cada momento se apoya en los episodios de los que sale. El filtro de
-        arriba pide un mínimo de momentos: 271 episodios aparecen en alguno, pero solo 103
-        salen en tres o más y 33 en cinco o más. Ese número separa mucho mejor que el total
+        arriba pide un mínimo de momentos: 271 episodios aparecen en alguno, pero solo 100
+        salen en tres o más y 32 en cinco o más. Ese número separa mucho mejor que el total
         de veces que se cita un episodio, porque quince frases sacadas de una misma escena
         cuentan una sola cosa.</li>
-      <li>Cada episodio trae dentro <b>los pasajes enteros</b>, con su fecha y su momento, así
+      <li data-i18n-html="notesStory2">Cada episodio trae dentro <b>los pasajes enteros</b>, con su fecha y su momento, así
         que se lee lo que aporta sin ir a ningún sitio. Van en su inglés original: son texto
         ajeno y traducirlos sería reescribir la fuente.</li>
-      <li>El autor de la cronología marca aparte sus propias notas y el material que no da por
+      <li data-i18n-html="notesStory3">El autor de la cronología marca aparte sus propias notas y el material que no da por
         canónico, casi todo procedente de los cómics. Esos pasajes se ven igual, con su
         etiqueta, pero <b>no cuentan</b> para el número de momentos: son 64 no canónicos y 16
         notas de los 1.143 pasajes.</li>
-      <li>El selector de <b>qué parte de la historia cuenta</b> reparte los episodios entre el
+      <li data-i18n-html="notesStory4">El selector de <b>qué parte de la historia cuenta</b> reparte los episodios entre el
         pasado, el presente y el futuro de la cronología. 155 tocan el pasado, que es donde
         están la Gran Guerra de las Setas y los orígenes, y solo 17 asoman al futuro.</li>
-      <li>La <b>búsqueda</b> mira también dentro de esos pasajes, no solo en los títulos. Buscar
+      <li data-i18n-html="notesStory5">La <b>búsqueda</b> mira también dentro de esos pasajes, no solo en los títulos. Buscar
         <code>mushroom war</code> devuelve los 35 episodios de los que sale algo sobre la guerra,
         y <code>Betty</code> o <code>Golb</code> funcionan igual.</li>
     </ul>
-    <h3 style="margin-top: 22px">Cómo se comporta la lista</h3>
+    <h3 style="margin-top: 22px" data-i18n="notesListTitle">Cómo se comporta la lista</h3>
     <ul>
-      <li>Al subir la nota mínima <b>no desaparece nada</b>: lo que no la pasa se apaga y se
+      <li data-i18n-html="notesList1">Al subir la nota mínima <b>no desaparece nada</b>: lo que no la pasa se apaga y se
         queda donde estaba, así que sigues viendo el hueco que dejas al saltártelo, y puedes
         abrirlo y marcarlo igual. El recuento de arriba solo cuenta lo que pasa el filtro.</li>
-      <li>En <b>nunca se descartan</b> eliges qué grupos se salvan de los filtros pase lo que
+      <li data-i18n-html="notesList2">En <b>nunca se descartan</b> eliges qué grupos se salvan de los filtros pase lo que
         pase. Hay uno por cada lista, más el listón de citas de la cronología, y el número que
         lleva cada botón dice a cuántos episodios alcanza. Lo protegido va con un rombo dorado
         al lado del título, y al pasar el ratón por encima dice qué lo salva.</li>
-      <li>Los grupos son de tamaños muy distintos y conviene mirar el número antes de
+      <li data-i18n-html="notesList3">Los grupos son de tamaños muy distintos y conviene mirar el número antes de
         encenderlos: el arco de Lumpy Space Princess son diez episodios, pero los
         imprescindibles son 144 y la lista de trama 154. Encenderlos todos a la vez protege
         229 de los 280, y entonces el filtro ya no descarta casi nada. De fábrica vienen los
-        imprescindibles y las tres citas de cronología, que juntos protegen 167.</li>
-      <li>Los episodios que la guía da por <b>relleno</b> van con el fondo rayado. Se pueden
+        imprescindibles y las tres citas de cronología, que juntos protegen 173; con nota
+        mínima de 4 pasan 184 episodios, frente a los 103 que pasan sin protección.</li>
+      <li data-i18n-html="notesList4">Los episodios que la guía da por <b>relleno</b> van con el fondo rayado. Se pueden
         esconder del todo con el atajo de arriba.</li>
-      <li>Lo que marcas como visto se guarda en este navegador, no se va a ningún sitio y no
+      <li data-i18n-html="notesList5">Lo que marcas como visto se guarda en este navegador, no se va a ningún sitio y no
         viaja a tus otros dispositivos. Si borras los datos del sitio, se pierde. El botón de
         cada temporada marca de golpe todo lo que pase el filtro en ella, y vuelve a
         desmarcarlo si ya estaba entero.</li>
-      <li>Las horas que salen arriba son las que <b>te quedan</b>: descuentan lo ya visto.</li>
+      <li data-i18n-html="notesList6">Las horas que salen arriba son las que <b>te quedan</b>: descuentan lo ya visto.</li>
     </ul>
 
-    <h3 style="margin-top: 22px">Los cabos sueltos</h3>
+    <h3 style="margin-top: 22px" data-i18n="notesLooseTitle">Los cabos sueltos</h3>
     <ul>
-      <li>IMDb parte <code>The More You Moe, The Moe You Know</code> en dos episodios de once
+      <li data-i18n-html="notesLoose1">IMDb parte <code>The More You Moe, The Moe You Know</code> en dos episodios de once
         minutos y, al revés, fusiona las dos partes de <code>Holly Jolly Secrets</code> en una
         sola entrada con una sola nota. Aquí se respeta la forma de IMDb.</li>
-      <li><code>Diamonds and Lemons</code>, el cruce con Minecraft, aparece al final de la décima
+      <li data-i18n-html="notesLoose2"><code>Diamonds and Lemons</code>, el cruce con Minecraft, aparece al final de la décima
         temporada marcado como <b>ESP</b>: IMDb lo reconoce como episodio de la serie pero no le
         asigna número.</li>
-      <li>Los nueve cortos de <code>Frog Seasons</code> quedan fuera: ninguna de las fuentes de
+      <li data-i18n-html="notesLoose3">Los nueve cortos de <code>Frog Seasons</code> quedan fuera: ninguna de las fuentes de
         nota los puntúa.</li>
-      <li>En la lista de episodios de trama hay una entrada escrita <code>S8 El</code> que puede
+      <li data-i18n-html="notesLoose4">En la lista de episodios de trama hay una entrada escrita <code>S8 El</code> que puede
         ser el 8 o el 9 de la octava temporada. Al no poder saberlo, no se ha contado.</li>
     </ul>
   </section>
@@ -678,14 +705,382 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 <script>
 const DATA = /*__DATA__*/null;
 
+/* ── idiomas ───────────────────────────────────────────────────────────
+   Todo el texto de la interfaz vive aquí. Los pasajes de la cronología y
+   los títulos de los episodios no se tocan: son el original en inglés. */
+const I18N = {
+  es: {
+    docTitle: `Guía de Ooo`,
+    eyebrow: `280 episodios · 3 sistemas de nota · 5 listas de la comunidad · 1.143 pasajes de cronología`,
+    h1: `Qué ver de <em>Adventure Time</em>`,
+    lede: `Cada episodio con su nota de <strong>IMDb</strong>, la de la comunidad de <strong>seriesgraph</strong> y el puesto que le dio el <strong>ranking de Overly Animated</strong>, las tres llevadas a una misma escala sobre 5. Al lado, quién lo recomienda y por qué: cinco listas distintas de r/adventuretime, contadas por separado para que se vea cuántas coinciden. Pon la nota mínima que quieras: lo que no la pase se apaga, pero sigue en su sitio, y tú decides qué grupos no se apagan nunca. Y si lo que buscas es la historia de Ooo, filtra por los momentos de la cronología: cada episodio trae dentro los pasajes que se apoyan en él, así que se ve qué cuenta sin salir de aquí. Marca lo que vayas viendo y el navegador se acuerda.`,
+
+    mapTitle: `Las diez temporadas`,
+    mapDesc: `Un cuadro por episodio, más oscuro cuanto mejor nota. La franja dorada marca los que la guía Fuller-Reduced llama imprescindibles, y el borde rosa lo que ya has visto. Pincha uno para saltar a él.`,
+    mapScale: `de menos de 2,9 a más de 4,5 sobre 5`,
+    mapWatched: `Borde rosa: ya lo has visto.`,
+    mapOut: `Los apagados no pasan el filtro de ahora mismo.`,
+
+    lblMinScore: `Nota mínima`,
+    lblScoreMode: `Qué nota se mira`,
+    optAvg: `Media de las tres`,
+    optMin: `La más baja de las tres`,
+    optImdb: `Solo IMDb`,
+    optSg: `Solo seriesgraph`,
+    optOa: `Solo Overly Animated`,
+    lblMinRecs: `Lo recomiendan al menos`,
+    lblMinLore: `Momentos de cronología`,
+    lblEra: `Qué parte de la historia cuenta`,
+    optEraAll: `Toda la cronología`,
+    lblQ: `Buscar por título o por lore`,
+    qPlaceholder: `Simon, Lich, Mushroom War…`,
+    lblProt: `Nunca se descartan`,
+    protLoreBefore: `Los que salgan en`,
+    protLoreAfter: `o más de la cronología`,
+    lblShortcuts: `Atajos`,
+    btnReq: `Solo imprescindibles`,
+    btnFill: `Esconder el relleno`,
+    btnSeen: `Esconder los vistos`,
+    btnOpen: `Abrir todos los motivos`,
+    btnCopy: `Copiar la lista`,
+    btnExport: `Exportar vistos`,
+    btnImport: `Importar vistos`,
+    btnClear: `Borrar los vistos`,
+    btnReset: `Quitar filtros`,
+    srcTitle: `De dónde sale cada dato`,
+
+    notesScoresTitle: `Cómo leer las notas`,
+    notesScores1: `<b>IMDb</b> y <b>seriesgraph</b> puntúan sobre 10 y aquí aparecen divididas entre dos. La de IMDb sale de sus ficheros públicos, con decenas de miles de votos por episodio; la de seriesgraph la pone su propia comunidad, con unos cientos de votos por episodio.`,
+    notesScores2: `<b>Overly Animated</b> no puntúa: ordena los 280 episodios de mejor a peor y le da a cada uno una categoría de la A a la F. Esa letra es lo que se convierte en nota: A vale 5 y F vale 1. Por eso sus notas van de uno en uno y no admiten medias tintas, y por eso un episodio muy querido en IMDb puede quedarse en un 3 aquí.`,
+    notesScores3: `Las tres miden cosas distintas, así que la media de las tres es un consenso, no una verdad. Si quieres ser estricto, cambia arriba a <b>la más baja de las tres</b>: así solo pasan los episodios que le gustan a todo el mundo.`,
+    notesScores4: `El recuento de listas cuenta <b>hilos distintos</b>, no personas. Dentro de un mismo hilo, varios usuarios pueden recomendar el mismo episodio y sigue contando como uno.`,
+    notesStoryTitle: `Si lo que buscas es la historia`,
+    notesStory1: `La cronología de Ooo está partida en 126 <b>momentos</b>, cada uno con su fecha en el universo, y cada momento se apoya en los episodios de los que sale. El filtro de arriba pide un mínimo de momentos: 271 episodios aparecen en alguno, pero solo 100 salen en tres o más y 32 en cinco o más. Ese número separa mucho mejor que el total de veces que se cita un episodio, porque quince frases sacadas de una misma escena cuentan una sola cosa.`,
+    notesStory2: `Cada episodio trae dentro <b>los pasajes enteros</b>, con su fecha y su momento, así que se lee lo que aporta sin ir a ningún sitio. Van en su inglés original: son texto ajeno y traducirlos sería reescribir la fuente.`,
+    notesStory3: `El autor de la cronología marca aparte sus propias notas y el material que no da por canónico, casi todo procedente de los cómics. Esos pasajes se ven igual, con su etiqueta, pero <b>no cuentan</b> para el número de momentos: son 64 no canónicos y 16 notas de los 1.143 pasajes.`,
+    notesStory4: `El selector de <b>qué parte de la historia cuenta</b> reparte los episodios entre el pasado, el presente y el futuro de la cronología. 155 tocan el pasado, que es donde están la Gran Guerra de las Setas y los orígenes, y solo 17 asoman al futuro.`,
+    notesStory5: `La <b>búsqueda</b> mira también dentro de esos pasajes, no solo en los títulos. Buscar <code>mushroom war</code> devuelve los 35 episodios de los que sale algo sobre la guerra, y <code>Betty</code> o <code>Golb</code> funcionan igual.`,
+    notesListTitle: `Cómo se comporta la lista`,
+    notesList1: `Al subir la nota mínima <b>no desaparece nada</b>: lo que no la pasa se apaga y se queda donde estaba, así que sigues viendo el hueco que dejas al saltártelo, y puedes abrirlo y marcarlo igual. El recuento de arriba solo cuenta lo que pasa el filtro.`,
+    notesList2: `En <b>nunca se descartan</b> eliges qué grupos se salvan de los filtros pase lo que pase. Hay uno por cada lista, más el listón de citas de la cronología, y el número que lleva cada botón dice a cuántos episodios alcanza. Lo protegido va con un rombo dorado al lado del título, y al pasar el ratón por encima dice qué lo salva.`,
+    notesList3: `Los grupos son de tamaños muy distintos y conviene mirar el número antes de encenderlos: el arco de Lumpy Space Princess son diez episodios, pero los imprescindibles son 144 y la lista de trama 154. Encenderlos todos a la vez protege 229 de los 280, y entonces el filtro ya no descarta casi nada. De fábrica vienen los imprescindibles y las tres citas de cronología, que juntos protegen 173; con nota mínima de 4 pasan 184 episodios, frente a los 103 que pasan sin protección.`,
+    notesList4: `Los episodios que la guía da por <b>relleno</b> van con el fondo rayado. Se pueden esconder del todo con el atajo de arriba.`,
+    notesList5: `Lo que marcas como visto se guarda en este navegador, no se va a ningún sitio y no viaja a tus otros dispositivos. Si borras los datos del sitio, se pierde. El botón de cada temporada marca de golpe todo lo que pase el filtro en ella, y vuelve a desmarcarlo si ya estaba entero.`,
+    notesList6: `Las horas que salen arriba son las que <b>te quedan</b>: descuentan lo ya visto.`,
+    notesLooseTitle: `Los cabos sueltos`,
+    notesLoose1: `IMDb parte <code>The More You Moe, The Moe You Know</code> en dos episodios de once minutos y, al revés, fusiona las dos partes de <code>Holly Jolly Secrets</code> en una sola entrada con una sola nota. Aquí se respeta la forma de IMDb.`,
+    notesLoose2: `<code>Diamonds and Lemons</code>, el cruce con Minecraft, aparece al final de la décima temporada marcado como <b>ESP</b>: IMDb lo reconoce como episodio de la serie pero no le asigna número.`,
+    notesLoose3: `Los nueve cortos de <code>Frog Seasons</code> quedan fuera: ninguna de las fuentes de nota los puntúa.`,
+    notesLoose4: `En la lista de episodios de trama hay una entrada escrita <code>S8 El</code> que puede ser el 8 o el 9 de la octava temporada. Al no poder saberlo, no se ha contado.`,
+
+    srcImdbDesc: `Nota media de sus votantes, sacada de los ficheros públicos que IMDb publica a diario. Es la fuente con más votos por episodio, de varios miles a decenas de miles.`,
+    srcSgDesc: `Nota media de la comunidad del propio sitio, entre 150 y 400 votantes por episodio. Al ser gente que vota episodio a episodio, distingue mejor dentro de una misma temporada que una nota masiva.`,
+    srcOaDesc: `Michael Smith ordenó los 280 episodios de mejor a peor y le dio a cada uno una categoría de la A a la F. Es la opinión de una sola persona, pero razonada y completa, y sirve de contrapeso a las dos notas de masas.`,
+    srcChronDesc: `Jagm reconstruyó la historia del multiverso de Adventure Time citando de dónde sale cada dato. Contar sus citas da una medida de cuánta historia aporta cada episodio, que no es lo mismo que lo bueno que sea.`,
+    srcDiscardDesc: `Su mapa de calor reutiliza los mismos identificadores y las mismas notas de IMDb, así que contarla aparte habría hecho que IMDb pesara el doble. Se comprobó y se dejó fuera.`,
+    kindRating: `Nota`,
+    kindRanking: `Ranking`,
+    kindList: `Lista`,
+    kindChronology: `Cronología`,
+    kindDiscard: `Descartada`,
+
+    shieldReq: `Imprescindibles`,
+    shieldReqWhy: `Imprescindible para la guía Fuller-Reduced`,
+    shieldRec: `Recomendados`,
+    shieldRecWhy: `Recomendado por la guía Fuller-Reduced`,
+    shieldPlot: `Trama`,
+    shieldPlotWhy: `Está en la lista de episodios de trama`,
+    shieldEss: `Esenciales`,
+    shieldEssWhy: `Está en la lista de esenciales`,
+    shieldLsp: `Arco LSP`,
+    shieldLspWhy: `Está en el arco de Lumpy Space Princess`,
+    shieldPbm: `PB + Marcy`,
+    shieldPbmWhy: `Está en el arco de Bubblegum y Marceline`,
+    shieldNever: `: no se descarta nunca`,
+    shieldLore: { one: `Sostiene {n} momento de la cronología: no se descarta nunca`, other: `Sostiene {n} momentos de la cronología: no se descarta nunca` },
+
+    presetLoreName: `Lore + PB & Marcy`,
+    presetLoreDesc: `Todo el lore importante de Ooo, con el arco de Bubblegum y Marceline entero y los mejores episodios.`,
+    presetReqName: `Los imprescindibles`,
+    presetReqDesc: `Lo que la guía Fuller-Reduced marca como imprescindible y que tenga un 4 o más de nota. La columna vertebral de la serie.`,
+    presetStoryName: `Solo la historia`,
+    presetStoryDesc: `Los episodios que sostienen tres o más momentos de la cronología. Para quien quiera entender Ooo de principio a fin.`,
+    presetTopName: `Los 20-30 mejores`,
+    presetTopDesc: `Solo los que pasan de 4,50 de nota media. Lo mejor de lo mejor, sin compromisos.`,
+
+    cat_required: `Imprescindible`,
+    cat_recommended: `Recomendado`,
+    cat_essential: `Esencial`,
+    cat_optional: `Opcional`,
+    cat_plot: `Trama`,
+    cat_lsp: `Arco LSP`,
+    cat_pbmarcy: `PB + Marcy`,
+
+    eraPast: `El pasado`,
+    eraPresent: `El presente`,
+    eraFuture: `El futuro`,
+    eraComics: `Los cómics`,
+    kindNc: `no canónico`,
+    kindNote: `nota`,
+
+    episodesUnit: { one: `episodio`, other: `episodios` },
+    listsUnit: { one: `lista`, other: `listas` },
+    momentsUnit: { one: `momento`, other: `momentos` },
+    noneWord: `ninguno`,
+    orMore: ` o más`,
+    hoursNothing: `nada que ver`,
+    hoursLeft: { one: `te queda una hora`, other: `te quedan unas {h} horas` },
+    hoursTotal: { one: `una hora`, other: `unas {h} horas` },
+    pct: `el {p} % de la serie`,
+    progressText: `{v} de {k} vistos`,
+    emptyList: `No queda ninguna fila que enseñar. Prueba con otra búsqueda, o vuelve a mostrar el relleno y los vistos.`,
+    seasonTitle: `Temporada {n}`,
+    seasonShort: `T`,
+    seasonMark: `Marcar la temporada`,
+    seasonMarkTitle: `Marca como vistos los que pasan el filtro; si ya lo están, los desmarca`,
+    seasonMeta: `{ok} de {all} · {h} h`,
+    markWatched: `Marcar como visto`,
+    watchedAria: `Visto: {t}`,
+    notCited: ` (no lo cita)`,
+    aired: `Se estrenó`,
+    votesUnit: { one: `{n} voto`, other: `{n} votos` },
+    rankLabel: `puesto {n}`,
+    noneLists: `Ninguna de las cinco listas lo menciona`,
+    fillerSuffix: `, y la guía Fuller-Reduced lo da por relleno.`,
+
+    loreSummary: { one: `Sostiene {n} momento de la historia de Ooo`, other: `Sostiene {n} momentos de la historia de Ooo` },
+    loreSideNotes: `Solo aparece en notas al margen de la cronología`,
+    lorePassages: { one: `{n} pasaje`, other: `{n} pasajes` },
+    loreCreditBefore: `Texto de la cronología de Jagm, `,
+    loreCreditAfter: `, bajo licencia CC BY 4.0.`,
+
+    cleared: `Borrados`,
+    copied: `Copiada ({n})`,
+    copyFail: `No se pudo copiar`,
+    nothingExport: `Nada que exportar`,
+    exportedOk: `Exportado ({n})`,
+    importedOk: `+{n} importados`,
+    importBad: `Fichero no válido`,
+    btnCustom: `Usando filtros personalizados`,
+    btnUnlock: `Personalizar los filtros`,
+    exportFile: `adventure-time-vistos.json`,
+    copyTitle: `Adventure Time — nota mínima {min} ({mode}), al menos {recs}`,
+  },
+
+  en: {
+    docTitle: `Guide to Ooo`,
+    eyebrow: `280 episodes · 3 rating systems · 5 community lists · 1,143 chronology passages`,
+    h1: `What to watch in <em>Adventure Time</em>`,
+    lede: `Each episode with its <strong>IMDb</strong> score, the one from the <strong>seriesgraph</strong> community and the place the <strong>Overly Animated ranking</strong> gave it, all three brought onto the same scale out of 5. Next to it, who recommends it and why: five different r/adventuretime lists, counted separately so you can see how many agree. Set whatever minimum score you like: anything that does not pass is dimmed but stays in its place, and you decide which groups never get dimmed. And if what you are after is the story of Ooo, filter by chronology moments: each episode carries the passages that rest on it, so you can see what it tells without leaving this page. Mark what you watch and the browser remembers it.`,
+
+    mapTitle: `The ten seasons`,
+    mapDesc: `One square per episode, darker the higher the score. The gold stripe marks the episodes the Fuller-Reduced guide calls required, and the pink outline marks what you have already watched. Click one to jump to it.`,
+    mapScale: `from under 2.9 to over 4.5 out of 5`,
+    mapWatched: `Pink outline: you've already watched it.`,
+    mapOut: `Dimmed squares don't pass the current filter.`,
+
+    lblMinScore: `Minimum score`,
+    lblScoreMode: `Which score to look at`,
+    optAvg: `Average of the three`,
+    optMin: `The lowest of the three`,
+    optImdb: `IMDb only`,
+    optSg: `seriesgraph only`,
+    optOa: `Overly Animated only`,
+    lblMinRecs: `Recommended by at least`,
+    lblMinLore: `Chronology moments`,
+    lblEra: `Which part of the story it covers`,
+    optEraAll: `The whole chronology`,
+    lblQ: `Search by title or lore`,
+    qPlaceholder: `Simon, Lich, Mushroom War…`,
+    lblProt: `Never discarded`,
+    protLoreBefore: `Those with`,
+    protLoreAfter: `or more from the chronology`,
+    lblShortcuts: `Shortcuts`,
+    btnReq: `Only required`,
+    btnFill: `Hide filler`,
+    btnSeen: `Hide watched`,
+    btnOpen: `Open all reasons`,
+    btnCopy: `Copy the list`,
+    btnExport: `Export watched`,
+    btnImport: `Import watched`,
+    btnClear: `Clear watched`,
+    btnReset: `Clear filters`,
+    srcTitle: `Where each data point comes from`,
+
+    notesScoresTitle: `How to read the scores`,
+    notesScores1: `<b>IMDb</b> and <b>seriesgraph</b> rate out of 10 and here they are divided by two. The IMDb score comes from its public files, with tens of thousands of votes per episode; the seriesgraph score is given by its own community, with a few hundred votes per episode.`,
+    notesScores2: `<b>Overly Animated</b> does not give scores: it ranks all 280 episodes from best to worst and gives each one a grade from A to F. That letter is what becomes the score: A is worth 5 and F is worth 1. That is why its scores go up one point at a time and allow no middle ground, and why an episode IMDb loves can still end up at 3 here.`,
+    notesScores3: `The three measure different things, so the average of the three is a consensus, not a truth. If you want to be strict, switch the control above to <b>the lowest of the three</b>: then only episodes everyone likes get through.`,
+    notesScores4: `The list count counts <b>separate threads</b>, not people. Within one thread, several users can recommend the same episode and it still counts as one.`,
+    notesStoryTitle: `If what you're after is the story`,
+    notesStory1: `The chronology of Ooo is split into 126 <b>moments</b>, each with its date in the universe, and each moment rests on the episodes it is drawn from. The filter above asks for a minimum number of moments: 271 episodes appear in at least one, but only 100 appear in three or more and 32 in five or more. That number separates far better than the total number of times an episode is cited, because fifteen lines taken from one scene still count as one thing.`,
+    notesStory2: `Each episode carries <b>the full passages</b> inside, with their date and their moment, so you can read what it adds without going anywhere. They are kept in their original English: the text belongs to someone else, and translating it would be rewriting the source.`,
+    notesStory3: `The author of the chronology separates his own notes and the material he does not consider canon, almost all of it from the comics. Those passages are shown the same way, with their label, but they <b>do not count</b> towards the number of moments: 64 non-canon entries and 16 notes out of the 1,143 passages.`,
+    notesStory4: `The <b>which part of the story it covers</b> selector sorts episodes into the past, the present and the future of the chronology. 155 touch the past, where the Mushroom War and the origins are, and only 17 reach into the future.`,
+    notesStory5: `The <b>search</b> also looks inside those passages, not just at titles. Searching <code>mushroom war</code> returns the 35 episodes with something about the war, and <code>Betty</code> or <code>Golb</code> work the same way.`,
+    notesListTitle: `How the list behaves`,
+    notesList1: `Raising the minimum score makes <b>nothing disappear</b>: whatever does not pass is dimmed and stays where it was, so you still see the gap you leave by skipping it, and you can open and tick it all the same. The count above only includes what passes the filter.`,
+    notesList2: `Under <b>never discarded</b> you choose which groups are saved from the filters no matter what. There is one per list, plus the threshold for chronology citations, and the number on each button says how many episodes it reaches. Protected episodes get a gold diamond next to the title, and hovering over it tells you what saves them.`,
+    notesList3: `The groups are very different sizes, so it is worth checking the number before turning them on: the Lumpy Space Princess arc is ten episodes, but the required list is 144 and the plot list is 154. Turning them all on at once protects 229 of the 280, and then the filter barely discards anything. Out of the box the required list and the three-moment chronology threshold are on, which together protect 173; with a minimum score of 4, 184 episodes pass, against 103 with no protection at all.`,
+    notesList4: `Episodes the guide treats as <b>filler</b> have a striped background. They can be hidden completely with the shortcut above.`,
+    notesList5: `What you mark as watched is stored in this browser: it does not go anywhere and does not travel to your other devices. If you clear the site's data, it is lost. The button on each season marks everything in it that passes the filter all at once, and unmarks it again if it was already fully marked.`,
+    notesList6: `The hours shown above are the ones <b>you have left</b>: already watched episodes are deducted.`,
+    notesLooseTitle: `The loose ends`,
+    notesLoose1: `IMDb splits <code>The More You Moe, The Moe You Know</code> into two eleven-minute episodes and, the other way round, merges the two parts of <code>Holly Jolly Secrets</code> into one entry with one score. Here the IMDb shape is respected.`,
+    notesLoose2: `<code>Diamonds and Lemons</code>, the Minecraft crossover, appears at the end of season ten marked <b>ESP</b>: IMDb recognizes it as an episode of the series but gives it no number.`,
+    notesLoose3: `The nine <code>Frog Seasons</code> shorts are left out: none of the rating sources scores them.`,
+    notesLoose4: `The plot episodes list has an entry written <code>S8 El</code> that could be either episode 8 or episode 9 of season eight. Since it cannot be pinned down, it has not been counted.`,
+
+    srcImdbDesc: `Average score from its voters, taken from the public files IMDb publishes daily. It is the source with the most votes per episode, from several thousand to tens of thousands.`,
+    srcSgDesc: `Average score from the site's own community, between 150 and 400 voters per episode. Since these are people who vote episode by episode, it tells episodes within a season apart better than a mass rating does.`,
+    srcOaDesc: `Michael Smith put all 280 episodes in order from best to worst and gave each one a grade from A to F. It is one person's opinion, but a reasoned and complete one, and it balances out the two crowd scores.`,
+    srcChronDesc: `Jagm reconstructed the history of the Adventure Time multiverse, citing where every fact comes from. Counting his citations measures how much story each episode contributes, which is not the same as how good it is.`,
+    srcDiscardDesc: `Its heat map reuses the same identifiers and the same IMDb scores, so counting it separately would have made IMDb count twice. It was checked and left out.`,
+    kindRating: `Rating`,
+    kindRanking: `Ranking`,
+    kindList: `List`,
+    kindChronology: `Chronology`,
+    kindDiscard: `Discarded`,
+
+    shieldReq: `Required`,
+    shieldReqWhy: `Required by the Fuller-Reduced guide`,
+    shieldRec: `Recommended`,
+    shieldRecWhy: `Recommended by the Fuller-Reduced guide`,
+    shieldPlot: `Plot`,
+    shieldPlotWhy: `In the plot episodes list`,
+    shieldEss: `Essentials`,
+    shieldEssWhy: `In the essentials list`,
+    shieldLsp: `LSP arc`,
+    shieldLspWhy: `In the Lumpy Space Princess arc`,
+    shieldPbm: `PB + Marcy`,
+    shieldPbmWhy: `In the Bubblegum and Marceline arc`,
+    shieldNever: `: never discarded`,
+    shieldLore: { one: `Supports {n} chronology moment: never discarded`, other: `Supports {n} chronology moments: never discarded` },
+
+    presetLoreName: `Lore + PB & Marcy`,
+    presetLoreDesc: `All the important lore of Ooo, with the whole Bubblegum and Marceline arc and the best episodes.`,
+    presetReqName: `The essentials`,
+    presetReqDesc: `What the Fuller-Reduced guide marks as required and that scores 4 or more. The backbone of the series.`,
+    presetStoryName: `Story only`,
+    presetStoryDesc: `Episodes that support three or more chronology moments. For anyone who wants to understand Ooo from start to finish.`,
+    presetTopName: `The top 20-30`,
+    presetTopDesc: `Only those above a 4.50 average score. The best of the best, no compromises.`,
+
+    cat_required: `Required`,
+    cat_recommended: `Recommended`,
+    cat_essential: `Essential`,
+    cat_optional: `Optional`,
+    cat_plot: `Plot`,
+    cat_lsp: `LSP arc`,
+    cat_pbmarcy: `PB + Marcy`,
+
+    eraPast: `The Past`,
+    eraPresent: `The Present`,
+    eraFuture: `The Future`,
+    eraComics: `Comic Timelines`,
+    kindNc: `non-canon`,
+    kindNote: `note`,
+
+    episodesUnit: { one: `episode`, other: `episodes` },
+    listsUnit: { one: `list`, other: `lists` },
+    momentsUnit: { one: `moment`, other: `moments` },
+    noneWord: `none`,
+    orMore: ` or more`,
+    hoursNothing: `nothing to watch`,
+    hoursLeft: { one: `about 1 hour left`, other: `about {h} hours left` },
+    hoursTotal: { one: `about 1 hour`, other: `about {h} hours` },
+    pct: `{p}% of the series`,
+    progressText: `{v} of {k} watched`,
+    emptyList: `No rows left to show. Try another search, or bring the filler and the watched episodes back.`,
+    seasonTitle: `Season {n}`,
+    seasonShort: `S`,
+    seasonMark: `Mark the season`,
+    seasonMarkTitle: `Marks everything that passes the filter as watched; if it already is, unmarks it`,
+    seasonMeta: `{ok} of {all} · {h} h`,
+    markWatched: `Mark as watched`,
+    watchedAria: `Watched: {t}`,
+    notCited: ` (not cited)`,
+    aired: `Aired`,
+    votesUnit: { one: `{n} vote`, other: `{n} votes` },
+    rankLabel: `rank {n}`,
+    noneLists: `None of the five lists mentions it`,
+    fillerSuffix: `, and the Fuller-Reduced guide treats it as filler.`,
+
+    loreSummary: { one: `Supports {n} moment of the history of Ooo`, other: `Supports {n} moments of the history of Ooo` },
+    loreSideNotes: `Only appears in side notes to the chronology`,
+    lorePassages: { one: `{n} passage`, other: `{n} passages` },
+    loreCreditBefore: `Chronology text by Jagm, `,
+    loreCreditAfter: `, licensed under CC BY 4.0.`,
+
+    cleared: `Cleared`,
+    copied: `Copied ({n})`,
+    copyFail: `Couldn't copy`,
+    nothingExport: `Nothing to export`,
+    exportedOk: `Exported ({n})`,
+    importedOk: `+{n} imported`,
+    importBad: `Invalid file`,
+    btnCustom: `Using custom filters`,
+    btnUnlock: `Customize the filters`,
+    exportFile: `adventure-time-watched.json`,
+    copyTitle: `Adventure Time — minimum score {min} ({mode}), at least {recs}`,
+  },
+};
+
+let LANG = "es";
+const LOCALE = { es: "es-ES", en: "en-US" };
+
+/* t("clave", {n: 3}) elige singular o plural (one/other) según n. */
+function t(key, vars) {
+  let s = I18N[LANG][key];
+  if (s == null) s = I18N.es[key];
+  if (s == null) return key;
+  if (typeof s === "object") s = (vars && Number(vars.n) === 1) ? s.one : s.other;
+  if (vars) for (const k in vars) s = s.split("{" + k + "}").join(String(vars[k]));
+  return s;
+}
+
+/* Los textos que vienen de los datos son una cadena o [español, inglés]. */
+function tv(v) {
+  if (Array.isArray(v)) return v[LANG === "en" ? 1 : 0] ?? v[0] ?? "";
+  return v == null ? "" : v;
+}
+
+const fmt = (n, d = 2) => n.toLocaleString(LOCALE[LANG],
+  { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmtInt = n => n.toLocaleString(LOCALE[LANG]);
+
+const ERA_KEY = { "The Past": "eraPast", "The Present": "eraPresent",
+                  "The Future": "eraFuture", "Comic Timelines": "eraComics" };
+const eraLabel = era => t(ERA_KEY[era] || era);
+const catLabel = c => I18N[LANG]["cat_" + c] ?? I18N.es["cat_" + c] ?? c;
+
+/* Lo que se guarda en el navegador: la lengua elegida y los vistos. */
+const LANG_STORE = "adventuretime.lang.v1";
+const SEEN_STORE = "adventuretime.vistos.v1";
+
+function savedLang() {
+  try {
+    const p = new URLSearchParams(location.search).get("lang");
+    if (p === "es" || p === "en") return p;
+  } catch { /* sin URL válida: se prueba lo guardado */ }
+  try {
+    const s = localStorage.getItem(LANG_STORE);
+    if (s === "es" || s === "en") return s;
+  } catch { /* navegador sin almacenamiento */ }
+  /* primera visita: español si el navegador lo prefiere; si no, inglés */
+  const prefs = (navigator.languages && navigator.languages.length)
+    ? navigator.languages : [navigator.language || ""];
+  return prefs.some(l => String(l).toLowerCase().startsWith("es")) ? "es" : "en";
+}
+
 /* ── etiquetas de cada lista ─────────────────────────────────────────── */
-const SHORT = { g: "Gu", p: "Tr", e: "Es", l: "LS", m: "PB" };
+const SHORT = {
+  es: { g: "Gu", p: "Tr", e: "Es", l: "LS", m: "PB" },
+  en: { g: "Gu", p: "Pl", e: "Es", l: "LS", m: "PB" },
+};
 const ORDER = ["g", "p", "e", "l", "m"];
-const CAT_RANK = { "Required": 0, "Esencial": 1, "Trama": 2, "Arco PB/Marcy": 3,
-                   "Arco LSP": 4, "Recommended": 5, "Opcional": 6 };
-const CAT_ES = { "Required": "Imprescindible", "Recommended": "Recomendado",
-                 "Esencial": "Esencial", "Opcional": "Opcional", "Trama": "Trama",
-                 "Arco LSP": "Arco LSP", "Arco PB/Marcy": "PB + Marcy" };
+const CAT_RANK = { required: 0, essential: 1, plot: 2, pbmarcy: 3, lsp: 4,
+                   recommended: 5, optional: 6 };
 
 const eps = DATA.eps;
 const src = DATA.src;
@@ -710,52 +1105,52 @@ function scoreOf(e, mode) {
    a los suyos y arranca encendida o apagada; los tamaños van del arco de Lumpy
    Space Princess, que son diez episodios, a la lista de trama, que son 154. */
 const SHIELDS = [
-  { k: "req", label: "Imprescindibles", on: true,
+  { k: "req", labelKey: "shieldReq", on: true,
     test: e => !!e.req,
-    why: "Imprescindible para la guía Fuller-Reduced" },
-  { k: "rec", label: "Recomendados", on: false,
-    test: e => e.recs.some(r => r[0] === "g" && r[1] === "Recommended"),
-    why: "Recomendado por la guía Fuller-Reduced" },
-  { k: "p", label: "Trama", on: false,
+    whyKey: "shieldReqWhy" },
+  { k: "rec", labelKey: "shieldRec", on: false,
+    test: e => e.recs.some(r => r[0] === "g" && r[1] === "recommended"),
+    whyKey: "shieldRecWhy" },
+  { k: "p", labelKey: "shieldPlot", on: false,
     test: e => e.recs.some(r => r[0] === "p"),
-    why: "Está en la lista de episodios de trama" },
-  { k: "e", label: "Esenciales", on: false,
+    whyKey: "shieldPlotWhy" },
+  { k: "e", labelKey: "shieldEss", on: false,
     test: e => e.recs.some(r => r[0] === "e"),
-    why: "Está en la lista de esenciales" },
-  { k: "l", label: "Arco LSP", on: false,
+    whyKey: "shieldEssWhy" },
+  { k: "l", labelKey: "shieldLsp", on: false,
     test: e => e.recs.some(r => r[0] === "l"),
-    why: "Está en el arco de Lumpy Space Princess" },
-  { k: "m", label: "PB + Marcy", on: false,
+    whyKey: "shieldLspWhy" },
+  { k: "m", labelKey: "shieldPbm", on: false,
     test: e => e.recs.some(r => r[0] === "m"),
-    why: "Está en el arco de Bubblegum y Marceline" },
+    whyKey: "shieldPbmWhy" },
 ];
 
 /* ── presets: combinaciones de filtros con explicación ────────────────── */
 const PRESETS = [
   { id: "lore-pbmarcy",
-    name: "Lore + PB & Marcy",
-    desc: "Todo el lore importante de Ooo, con el arco de Bubblegum y Marceline entero y los mejores episodios.",
+    nameKey: "presetLoreName",
+    descKey: "presetLoreDesc",
     cfg: { min: 4, mode: "avg", recs: 0, minLore: 0, era: "",
            req: false, hideFill: false, open: false, hideSeen: false,
            protLore: 3, prot: { req: true, rec: false, p: false, e: false, l: false, m: true } },
   },
   { id: "imprescindible",
-    name: "Los imprescindibles",
-    desc: "Lo que la guía Fuller-Reduced marca como imprescindible y que tenga un 4 o más de nota. La columna vertebral de la serie.",
+    nameKey: "presetReqName",
+    descKey: "presetReqDesc",
     cfg: { min: 4, mode: "avg", recs: 0, minLore: 0, era: "",
            req: true, hideFill: true, open: false, hideSeen: false,
            protLore: 0, prot: { req: true, rec: false, p: false, e: false, l: false, m: false } },
   },
   { id: "best-lore",
-    name: "Solo la historia",
-    desc: "Los episodios que sostienen tres o más momentos de la cronología. Para quien quiera entender Ooo de principio a fin.",
+    nameKey: "presetStoryName",
+    descKey: "presetStoryDesc",
     cfg: { min: 0, mode: "avg", recs: 0, minLore: 3, era: "",
            req: false, hideFill: true, open: false, hideSeen: false,
            protLore: 0, prot: { req: false, rec: false, p: false, e: false, l: false, m: false } },
   },
   { id: "top-30",
-    name: "Los 20-30 mejores",
-    desc: "Solo los que pasan de 4,50 de nota media. Lo mejor de lo mejor, sin compromisos.",
+    nameKey: "presetTopName",
+    descKey: "presetTopDesc",
     cfg: { min: 4.5, mode: "avg", recs: 0, minLore: 0, era: "",
            req: false, hideFill: true, open: false, hideSeen: false,
            protLore: 0, prot: { req: false, rec: false, p: false, e: false, l: false, m: false } },
@@ -766,18 +1161,17 @@ const state = { min: 0, mode: "avg", recs: 0, q: "",
                 req: false, hideFill: false, open: false,
                 hideSeen: false, protLore: 3, minLore: 0, era: "",
                 prot: Object.fromEntries(SHIELDS.map(s => [s.k, s.on])),
-                preset: null };
+                preset: null, custom: false };
 
 /* ── qué se ha visto ya, guardado en el navegador ────────────────────── */
-const STORE = "adventuretime.vistos.v1";
 let seen = new Set();
 try {
-  const raw = localStorage.getItem(STORE);
+  const raw = localStorage.getItem(SEEN_STORE);
   if (raw) seen = new Set(JSON.parse(raw));
 } catch { /* navegador sin almacenamiento: se sigue sin recordar nada */ }
 
 function saveSeen() {
-  try { localStorage.setItem(STORE, JSON.stringify([...seen])); }
+  try { localStorage.setItem(SEEN_STORE, JSON.stringify([...seen])); }
   catch { /* si no deja guardar, al menos la sesión sigue funcionando */ }
 }
 
@@ -786,10 +1180,9 @@ function saveSeen() {
    quitan la fila de en medio, y quien busca algo concreto quiere ver eso. */
 function shieldReason(e) {
   const s = SHIELDS.find(s => state.prot[s.k] && s.test(e));
-  if (s) return s.why + ": no se descarta nunca";
+  if (s) return t(s.whyKey) + t("shieldNever");
   if (state.protLore > 0 && e.lev >= state.protLore) {
-    return "Sostiene " + e.lev + (e.lev === 1 ? " momento" : " momentos")
-      + " de la cronología: no se descarta nunca";
+    return t("shieldLore", { n: e.lev });
   }
   return "";
 }
@@ -833,24 +1226,27 @@ const heatClass = s => s === null ? 0
   : s >= 4.5 ? 5 : s >= 4.1 ? 4 : s >= 3.7 ? 3 : s >= 3.3 ? 2 : s >= 2.9 ? 1 : 0;
 
 const mapEl = document.getElementById("map");
-mapEl.innerHTML = seasons.map(sn => {
-  const row = eps.filter(e => e.s === sn);
-  return '<div class="maprow"><span class="maplabel">T' + sn + '</span><div class="mapcells">'
-    + row.map(e =>
-        '<button class="cell' + (e.req ? " req" : "") + '" data-id="' + code(e) + '"'
-        + ' style="background: var(--heat-' + heatClass(e.avg) + ')"'
-        + ' title="' + code(e) + " " + e.t.replace(/"/g, "&quot;")
-        + (e.avg != null ? " · " + e.avg.toFixed(2).replace(".", ",") + "/5" : "") + '"'
-        + ' aria-label="' + code(e) + " " + e.t.replace(/"/g, "&quot;") + '"></button>').join("")
-    + "</div></div>";
-}).join("")
-+ '<div class="mapfoot"><span class="scale">'
-+ '<span style="background: var(--heat-0)"></span><span style="background: var(--heat-1)"></span>'
-+ '<span style="background: var(--heat-2)"></span><span style="background: var(--heat-3)"></span>'
-+ '<span style="background: var(--heat-4)"></span><span style="background: var(--heat-5)"></span>'
-+ '</span><span>de menos de 2,9 a más de 4,5 sobre 5</span>'
-+ '<span>Borde rosa: ya lo has visto.</span>'
-+ '<span style="margin-left: auto">Los apagados no pasan el filtro de ahora mismo.</span></div>';
+function buildMap() {
+  mapEl.innerHTML = seasons.map(sn => {
+    const row = eps.filter(e => e.s === sn);
+    return '<div class="maprow"><span class="maplabel">' + esc(t("seasonShort")) + sn
+      + '</span><div class="mapcells">'
+      + row.map(e =>
+          '<button class="cell' + (e.req ? " req" : "") + '" data-id="' + code(e) + '"'
+          + ' style="background: var(--heat-' + heatClass(e.avg) + ')"'
+          + ' title="' + code(e) + " " + e.t.replace(/"/g, "&quot;")
+          + (e.avg != null ? " · " + fmt(e.avg) + "/5" : "") + '"'
+          + ' aria-label="' + code(e) + " " + e.t.replace(/"/g, "&quot;") + '"></button>').join("")
+      + "</div></div>";
+  }).join("")
+  + '<div class="mapfoot"><span class="scale">'
+  + '<span style="background: var(--heat-0)"></span><span style="background: var(--heat-1)"></span>'
+  + '<span style="background: var(--heat-2)"></span><span style="background: var(--heat-3)"></span>'
+  + '<span style="background: var(--heat-4)"></span><span style="background: var(--heat-5)"></span>'
+  + '</span><span>' + esc(t("mapScale")) + '</span>'
+  + '<span>' + esc(t("mapWatched")) + '</span>'
+  + '<span style="margin-left: auto">' + esc(t("mapOut")) + '</span></div>';
+}
 
 mapEl.addEventListener("click", ev => {
   const btn = ev.target.closest(".cell");
@@ -865,12 +1261,12 @@ mapEl.addEventListener("click", ev => {
 /* ── lista de episodios ──────────────────────────────────────────────── */
 const listEl = document.getElementById("list");
 
-function scoreBox(k, label, raw, votes, norm) {
+function scoreBox(k, label, raw, votes, norm, rank) {
   if (raw == null) return "";
-  const extra = votes ? '<small>' + votes.toLocaleString("es") + " votos</small>"
-    : (k === "oa" ? '<small>puesto ' + raw + "</small>" : "");
-  return '<div class="sbox"><span class="k">' + label + '</span><span class="v">'
-    + norm.toFixed(2).replace(".", ",") + "/5" + extra + "</span></div>";
+  const extra = votes ? '<small>' + esc(t("votesUnit", { n: fmtInt(votes) })) + "</small>"
+    : (k === "oa" && rank != null ? '<small>' + esc(t("rankLabel", { n: rank })) + "</small>" : "");
+  return '<div class="sbox"><span class="k">' + esc(label) + '</span><span class="v">'
+    + fmt(norm) + "/5" + extra + "</span></div>";
 }
 
 function render() {
@@ -886,23 +1282,24 @@ function render() {
   const pend = kept.filter(e => !seen.has(code(e)));
   const mins = pend.reduce((a, e) => a + (e.r || 11), 0);
   const vistos = kept.length - pend.length;
+  const horas = Math.round(mins / 60);
 
   $("nEps").textContent = kept.length;
-  $("nEpsLabel").textContent = kept.length === 1 ? "episodio" : "episodios";
-  $("hours").textContent = !kept.length ? "nada que ver"
-    : vistos ? "te quedan unas " + Math.round(mins / 60) + " horas"
-             : "unas " + Math.round(mins / 60) + " horas";
-  $("pct").textContent = "el " + Math.round(kept.length / eps.length * 100) + " % de la serie";
+  $("nEpsLabel").textContent = t("episodesUnit", { n: kept.length });
+  $("hours").textContent = !kept.length ? t("hoursNothing")
+    : vistos ? t("hoursLeft", { n: horas, h: horas })
+             : t("hoursTotal", { n: horas, h: horas });
+  $("pct").textContent = t("pct", { p: Math.round(kept.length / eps.length * 100) });
 
   const prog = $("progress");
   prog.hidden = seen.size === 0;
   $("barfill").style.width = kept.length ? (vistos / kept.length * 100) + "%" : "0";
-  $("progressText").textContent = vistos + " de " + kept.length + " vistos";
-  $("protOut").textContent = eps.filter(shielded).length + " episodios";
+  $("progressText").textContent = t("progressText", { v: vistos, k: kept.length });
+  const nProt = eps.filter(shielded).length;
+  $("protOut").textContent = fmtInt(nProt) + " " + t("episodesUnit", { n: nProt });
 
   if (!listed.length) {
-    listEl.innerHTML = '<p class="empty">No queda ninguna fila que enseñar. '
-      + "Prueba con otra búsqueda, o vuelve a mostrar el relleno y los vistos.</p>";
+    listEl.innerHTML = '<p class="empty">' + esc(t("emptyList")) + "</p>";
     return;
   }
 
@@ -914,12 +1311,12 @@ function render() {
     const mn = rows.filter(e => passes(e) && !seen.has(code(e)))
                    .reduce((a, e) => a + (e.r || 11), 0);
     return '<section class="season" id="T' + sn + '">'
-      + '<div class="seasonhead"><h3>Temporada ' + sn + "</h3>"
+      + '<div class="seasonhead"><h3>' + esc(t("seasonTitle", { n: sn })) + "</h3>"
       + '<button class="linkbtn seasonmark" data-season="' + sn + '"'
-      + ' title="Marca como vistos los que pasan el filtro; si ya lo están, los desmarca">'
-      + "Marcar la temporada</button>"
-      + '<span class="meta" data-season="' + sn + '">' + ok + " de " + all + " · "
-      + Math.round(mn / 60 * 10) / 10 + " h</span></div>"
+      + ' title="' + esc(t("seasonMarkTitle")) + '">'
+      + esc(t("seasonMark")) + "</button>"
+      + '<span class="meta" data-season="' + sn + '">'
+      + esc(t("seasonMeta", { ok, all, h: fmt(Math.round(mn / 60 * 10) / 10, 1) })) + "</span></div>"
       + rows.map(epRow).join("") + "</section>";
   }).join("");
 }
@@ -938,34 +1335,34 @@ function epRow(e) {
     + '" id="' + id + '" aria-expanded="' + (state.open ? "true" : "false") + '">'
     + '<input type="checkbox" class="seen" data-id="' + id + '"'
       + (seen.has(id) ? " checked" : "")
-      + ' title="Marcar como visto" aria-label="Visto: ' + esc(e.t) + '">'
+      + ' title="' + esc(t("markWatched")) + '" aria-label="' + esc(t("watchedAria", { t: e.t })) + '">'
     + '<span class="code">' + id + "</span>"
     + '<span class="name">' + esc(e.t)
-      + (why ? '<span class="shield" title="' + why + '">◆</span>' : "") + "</span>"
+      + (why ? '<span class="shield" title="' + esc(why) + '">◆</span>' : "") + "</span>"
     + '<span class="srcs">' + ORDER.map(k =>
         '<span class="dot' + (has.has(k) ? " on" : "") + '" title="'
-        + esc(src[k].n) + (has.has(k) ? "" : " (no lo cita)") + '">'
-        + SHORT[k] + "</span>").join("") + "</span>"
-    + '<span class="grade ' + g + '">' + (s == null ? "—" : s.toFixed(2).replace(".", ",")) + "</span>"
+        + esc(tv(src[k].n)) + (has.has(k) ? "" : esc(t("notCited"))) + '">'
+        + SHORT[LANG][k] + "</span>").join("") + "</span>"
+    + '<span class="grade ' + g + '">' + (s == null ? "—" : fmt(s)) + "</span>"
     + '<div class="detail">'
       + (e.o ? '<p class="plot">' + esc(e.o) + "</p>" : "")
       + '<div class="scores">'
         + scoreBox("i", "IMDb", e.i, e.iv, e.i / 2)
         + scoreBox("sg", "seriesgraph", e.sg, e.sv, e.sg / 2)
-        + (e.oa != null ? scoreBox("oa", "Overly Animated", e.oa, 0, 6 - e.oa) : "")
-        + (e.d ? '<div class="sbox"><span class="k">Se estrenó</span><span class="v" style="font-size: 13px">'
+        + (e.oa != null ? scoreBox("oa", "Overly Animated", e.oa, 0, 6 - e.oa, e.op) : "")
+        + (e.d ? '<div class="sbox"><span class="k">' + esc(t("aired")) + '</span><span class="v" style="font-size: 13px">'
             + fecha(e.d) + "</span></div>" : "")
       + "</div>"
       + (recs.length
           ? '<div class="why">' + recs.map(r =>
-              '<div class="rec"><span class="tag' + (r[1] === "Required" ? " req" : "") + '">'
-              + esc(CAT_ES[r[1]] || r[1]) + '</span><span class="txt">'
-              + (r[2] ? esc(r[2]) + " " : "")
+              '<div class="rec"><span class="tag' + (r[1] === "required" ? " req" : "") + '">'
+              + esc(catLabel(r[1])) + '</span><span class="txt">'
+              + (r[2] ? esc(tv(r[2])) + " " : "")
               + '<span class="voice">— <a href="' + src[r[0]].u + '" target="_blank" rel="noopener">'
-              + esc(src[r[0]].n) + "</a>" + (r[3] ? ", " + esc(r[3]) : "") + "</span></span></div>").join("")
+              + esc(tv(src[r[0]].n)) + "</a>" + (r[3] ? ", " + esc(tv(r[3])) : "") + "</span></span></div>").join("")
             + "</div>"
-          : '<p class="plot" style="margin: 0">Ninguna de las cinco listas lo menciona'
-            + (e.f ? ", y la guía Fuller-Reduced lo da por relleno." : ".") + "</p>")
+          : '<p class="plot" style="margin: 0">' + esc(t("noneLists"))
+            + (e.f ? esc(t("fillerSuffix")) : ".") + "</p>")
       + loreBlock(e)
     + "</div></article>";
 }
@@ -986,12 +1383,12 @@ function loreBlock(e) {
     const [era, fecha] = PAS[idx[0]];
     return '<div class="moment"><div class="mhead"><span class="mdate">'
       + esc(fecha) + '</span><span class="mtitle">' + esc(evento)
-      + '</span><span class="mera">' + esc(era) + "</span></div>"
+      + '</span><span class="mera">' + esc(eraLabel(era)) + "</span></div>"
       + idx.map(i => {
           const [, , , texto, quien, cita, tipo] = PAS[i];
           const marca = tipo
-            ? '<span class="mkind ' + (tipo === "nota" ? "note" : "nc") + '">'
-              + esc(tipo) + "</span> " : "";
+            ? '<span class="mkind ' + (tipo === "note" ? "note" : "nc") + '">'
+              + esc(t(tipo === "note" ? "kindNote" : "kindNc")) + "</span> " : "";
           return cita
             ? '<p class="mquote">' + esc(texto)
               + (quien ? '<span class="mwho">' + esc(quien) + "</span>" : "") + "</p>"
@@ -1000,15 +1397,13 @@ function loreBlock(e) {
       + "</div>";
   }).join("");
 
-  return '<details class="loredetail"><summary>'
-    + (e.lev ? "Sostiene " + e.lev + (e.lev === 1 ? " momento" : " momentos")
-               + " de la historia de Ooo"
-             : "Solo aparece en notas al margen de la cronología")
-    + (e.lore.length > e.lev ? " · " + e.lore.length + " pasajes" : "")
+  let titulo = e.lev ? t("loreSummary", { n: e.lev }) : t("loreSideNotes");
+  if (e.lore.length > e.lev) titulo += " · " + t("lorePassages", { n: e.lore.length });
+  return '<details class="loredetail"><summary>' + esc(titulo)
     + '</summary><div class="moments">' + cuerpo
-    + '<p class="credit">Texto de la cronología de Jagm, '
-    + '<a href="https://atchronology.com/" target="_blank" rel="noopener">atchronology.com</a>, '
-    + "bajo licencia CC BY 4.0.</p></div></details>";
+    + '<p class="credit">' + esc(t("loreCreditBefore"))
+    + '<a href="https://atchronology.com/" target="_blank" rel="noopener">atchronology.com</a>'
+    + esc(t("loreCreditAfter")) + "</p></div></details>";
 }
 
 function esc(s) {
@@ -1016,10 +1411,9 @@ function esc(s) {
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }
 function fecha(iso) {
-  const M = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto",
-             "septiembre","octubre","noviembre","diciembre"];
-  const [y, m, d] = iso.split("-");
-  return Number(d) + " de " + M[Number(m) - 1] + " de " + y;
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Intl.DateTimeFormat(LOCALE[LANG], { day: "numeric", month: "long",
+    year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d)));
 }
 
 listEl.addEventListener("change", ev => {
@@ -1056,47 +1450,54 @@ function refreshTally() {
     const rows = eps.filter(e => e.s === sn && !hidden(e));
     const mn = rows.filter(e => passes(e) && !seen.has(code(e)))
                    .reduce((a, e) => a + (e.r || 11), 0);
-    el.textContent = rows.filter(passes).length + " de "
-      + eps.filter(e => e.s === sn).length + " · " + Math.round(mn / 60 * 10) / 10 + " h";
+    el.textContent = t("seasonMeta", { ok: rows.filter(passes).length,
+      all: eps.filter(e => e.s === sn).length,
+      h: fmt(Math.round(mn / 60 * 10) / 10, 1) });
   });
   const kept = eps.filter(counted);
   const pend = kept.filter(e => !seen.has(code(e)));
   const vistos = kept.length - pend.length;
-  $("hours").textContent = !kept.length ? "nada que ver"
-    : vistos ? "te quedan unas " + Math.round(pend.reduce((a, e) => a + (e.r || 11), 0) / 60) + " horas"
-             : "unas " + Math.round(pend.reduce((a, e) => a + (e.r || 11), 0) / 60) + " horas";
+  const horas = Math.round(pend.reduce((a, e) => a + (e.r || 11), 0) / 60);
+  $("hours").textContent = !kept.length ? t("hoursNothing")
+    : vistos ? t("hoursLeft", { n: horas, h: horas })
+             : t("hoursTotal", { n: horas, h: horas });
   $("progress").hidden = seen.size === 0;
   $("barfill").style.width = kept.length ? (vistos / kept.length * 100) + "%" : "0";
-  $("progressText").textContent = vistos + " de " + kept.length + " vistos";
+  $("progressText").textContent = t("progressText", { v: vistos, k: kept.length });
 }
 
 /* ── controles ───────────────────────────────────────────────────────── */
 const $ = id => document.getElementById(id);
 
 function syncLabels() {
-  $("minScoreOut").textContent = state.min.toFixed(2).replace(".", ",");
-  $("minRecsOut").textContent = state.recs === 0 ? "0 listas"
-    : state.recs + (state.recs === 1 ? " lista" : " listas");
-  const mom = n => n + (n === 1 ? " momento" : " momentos");
-  $("protLoreOut").textContent = state.protLore === 0 ? "ninguno" : mom(state.protLore);
-  $("minLoreOut").textContent = state.minLore === 0 ? "ninguno" : mom(state.minLore) + " o más";
+  $("minScoreOut").textContent = fmt(state.min);
+  $("minRecsOut").textContent = state.recs + " " + t("listsUnit", { n: state.recs });
+  const mom = n => n + " " + t("momentsUnit", { n });
+  $("protLoreOut").textContent = state.protLore === 0 ? t("noneWord") : mom(state.protLore);
+  $("minLoreOut").textContent = state.minLore === 0 ? t("noneWord") : mom(state.minLore) + t("orMore");
 }
 
 $("minLore").addEventListener("input", e => {
   state.minLore = Number(e.target.value); syncLabels(); render();
 });
 $("era").addEventListener("change", e => { state.era = e.target.value; render(); });
-$("era").innerHTML = '<option value="">Toda la cronología</option>'
-  + DATA.eras.map(x => '<option value="' + esc(x) + '">' + esc(x) + "</option>").join("");
+
+function buildEras() {
+  $("era").innerHTML = '<option value="">' + esc(t("optEraAll")) + "</option>"
+    + DATA.eras.map(x => '<option value="' + esc(x) + '">' + esc(eraLabel(x)) + "</option>").join("");
+  $("era").value = state.era;
+}
 
 $("protLore").addEventListener("input", e => {
   state.protLore = Number(e.target.value); syncLabels(); render();
 });
 
-$("protChips").innerHTML = SHIELDS.map(s =>
-  '<button class="tog gold" data-shield="' + s.k + '" aria-pressed="' + s.on + '">'
-  + esc(s.label) + ' <span class="count">' + eps.filter(s.test).length + "</span></button>"
-).join("");
+function buildShields() {
+  $("protChips").innerHTML = SHIELDS.map(s =>
+    '<button class="tog gold" data-shield="' + s.k + '" aria-pressed="' + !!state.prot[s.k] + '">'
+    + esc(t(s.labelKey)) + ' <span class="count">' + eps.filter(s.test).length + "</span></button>"
+  ).join("");
+}
 
 $("protChips").addEventListener("click", ev => {
   const btn = ev.target.closest("[data-shield]");
@@ -1110,8 +1511,8 @@ $("protChips").addEventListener("click", ev => {
 $("clearSeen").addEventListener("click", () => {
   if (!seen.size) return;
   seen.clear(); saveSeen(); render();
-  $("clearSeen").textContent = "Borrados";
-  setTimeout(() => { $("clearSeen").textContent = "Borrar los vistos"; }, 1800);
+  $("clearSeen").textContent = t("cleared");
+  setTimeout(() => { $("clearSeen").textContent = t("btnClear"); }, 1800);
 });
 
 $("minScore").addEventListener("input", e => {
@@ -1149,46 +1550,50 @@ $("copyBtn").addEventListener("click", async () => {
   const lines = eps.filter(counted).map(e => {
     const s = scoreOf(e, state.mode);
     return (seen.has(code(e)) ? "x " : "· ") + code(e) + "\t"
-      + (s == null ? "—" : s.toFixed(2)) + "\t" + e.nr + " listas\t" + e.t;
+      + (s == null ? "—" : s.toFixed(2)) + "\t" + e.nr + " "
+      + t("listsUnit", { n: e.nr }) + "\t" + e.t;
   });
-  const head = "Adventure Time — nota mínima " + state.min.toFixed(2)
-    + " (" + $("scoreMode").selectedOptions[0].text.toLowerCase() + ")"
-    + ", al menos " + state.recs + " listas\n";
+  const head = t("copyTitle", {
+    min: state.min.toFixed(2),
+    mode: $("scoreMode").selectedOptions[0].textContent.toLowerCase(),
+    recs: state.recs + " " + t("listsUnit", { n: state.recs }),
+  });
   try {
-    await navigator.clipboard.writeText(head + lines.join("\n"));
-    $("copyBtn").textContent = "Copiada (" + lines.length + ")";
+    await navigator.clipboard.writeText(head + "\n" + lines.join("\n"));
+    $("copyBtn").textContent = t("copied", { n: lines.length });
   } catch {
-    $("copyBtn").textContent = "No se pudo copiar";
+    $("copyBtn").textContent = t("copyFail");
   }
-  setTimeout(() => { $("copyBtn").textContent = "Copiar la lista"; }, 2200);
+  setTimeout(() => { $("copyBtn").textContent = t("btnCopy"); }, 2200);
 });
 
 /* ── fuentes ─────────────────────────────────────────────────────────── */
-document.getElementById("srcgrid").innerHTML = [
-  { n: "IMDb", k: "Nota", d: "Nota media de sus votantes, sacada de los ficheros públicos que IMDb "
-      + "publica a diario. Es la fuente con más votos por episodio, de varios miles a decenas de miles.",
-    u: "https://www.imdb.com/es/title/tt1305826/ratings/" },
-  { n: "seriesgraph", k: "Nota", d: "Nota media de la comunidad del propio sitio, entre 150 y 400 "
-      + "votantes por episodio. Al ser gente que vota episodio a episodio, distingue mejor dentro de "
-      + "una misma temporada que una nota masiva.",
+const SRC_ROWS = [
+  { n: "IMDb", k: "kindRating", d: "srcImdbDesc",
+    u: { es: "https://www.imdb.com/es/title/tt1305826/ratings/",
+         en: "https://www.imdb.com/title/tt1305826/ratings/" } },
+  { n: "seriesgraph", k: "kindRating", d: "srcSgDesc",
     u: "https://seriesgraph.com/show/15260-adventure-time" },
-  { n: "Overly Animated", k: "Ranking", d: "Michael Smith ordenó los 280 episodios de mejor a peor y "
-      + "le dio a cada uno una categoría de la A a la F. Es la opinión de una sola persona, pero "
-      + "razonada y completa, y sirve de contrapeso a las dos notas de masas.",
+  { n: "Overly Animated", k: "kindRanking", d: "srcOaDesc",
     u: "https://www.overlyanimated.com/2018/09/04/mathematical-an-adventure-time-series-ranking/" },
-  ...ORDER.map(k => ({ n: src[k].n + " · " + src[k].a, k: "Lista", d: src[k].d, u: src[k].u })),
-  { n: "atchronology.com", k: "Cronología", d: "Jagm reconstruyó la historia del multiverso de "
-      + "Adventure Time citando de dónde sale cada dato. Contar sus citas da una medida de cuánta "
-      + "historia aporta cada episodio, que no es lo mismo que lo bueno que sea.",
+  ...ORDER.map(k => ({ n: () => tv(src[k].n) + " · " + tv(src[k].a),
+    k: "kindList", d: () => tv(src[k].d), u: src[k].u })),
+  { n: "atchronology.com", k: "kindChronology", d: "srcChronDesc",
     u: "https://atchronology.com/" },
-  { n: "tvshows.denialof.services", k: "Descartada", d: "Su mapa de calor reutiliza los mismos "
-      + "identificadores y las mismas notas de IMDb, así que contarla aparte habría hecho que IMDb "
-      + "pesara el doble. Se comprobó y se dejó fuera.",
+  { n: "tvshows.denialof.services", k: "kindDiscard", d: "srcDiscardDesc",
     u: "https://tvshows.denialof.services/adventure-time-t1305826" },
-].map(s =>
-  '<div class="srcrow"><h4>' + esc(s.n) + '</h4><span class="kind">' + s.k + "</span>"
-  + "<p>" + esc(s.d) + ' <a href="' + s.u + '" target="_blank" rel="noopener">' + s.u + "</a></p></div>"
-).join("");
+];
+
+function buildSources() {
+  $("srcgrid").innerHTML = SRC_ROWS.map(s => {
+    const name = typeof s.n === "function" ? s.n() : s.n;
+    const desc = typeof s.d === "function" ? s.d() : t(s.d);
+    const url = typeof s.u === "string" ? s.u : s.u[LANG];
+    return '<div class="srcrow"><h4>' + esc(name) + '</h4><span class="kind">'
+      + esc(t(s.k)) + "</span><p>" + esc(desc)
+      + ' <a href="' + url + '" target="_blank" rel="noopener">' + url + "</a></p></div>";
+  }).join("");
+}
 
 /* ── presets ──────────────────────────────────────────────────────────── */
 function presetCount(cfg) {
@@ -1201,35 +1606,41 @@ function presetCount(cfg) {
   return n + " eps · ~" + h + " h";
 }
 
-$("presets").innerHTML = PRESETS.map(p =>
-  '<button class="preset" data-preset="' + p.id + '" aria-pressed="false">'
-  + '<span class="pname">' + esc(p.name) + "</span>"
-  + '<span class="pdesc">' + esc(p.desc) + "</span>"
-  + '<span class="pstats">' + presetCount(p.cfg) + "</span>"
-  + "</button>"
-).join("")
-+ '<button class="unlock" id="unlockBtn">Personalizar los filtros</button>';
+function syncPresetUI() {
+  const active = state.preset;
+  $("ctlgrid").classList.toggle("locked", !!active);
+  const unlock = $("unlockBtn");
+  unlock.classList.toggle("active", !active && !!state.custom);
+  unlock.textContent = (!active && state.custom) ? t("btnCustom") : t("btnUnlock");
+  $("presets").querySelectorAll(".preset").forEach(b =>
+    b.setAttribute("aria-pressed", b.dataset.preset === active ? "true" : "false"));
+}
+
+function buildPresets() {
+  $("presets").innerHTML = PRESETS.map(p =>
+    '<button class="preset" data-preset="' + p.id + '" aria-pressed="false">'
+    + '<span class="pname">' + esc(t(p.nameKey)) + "</span>"
+    + '<span class="pdesc">' + esc(t(p.descKey)) + "</span>"
+    + '<span class="pstats">' + presetCount(p.cfg) + "</span>"
+    + "</button>"
+  ).join("")
+  + '<button class="unlock" id="unlockBtn"></button>';
+  syncPresetUI();
+}
 
 function applyPreset(id) {
   const p = PRESETS.find(x => x.id === id);
   if (!p) return;
   state.preset = id;
+  state.custom = false;
   Object.assign(state, JSON.parse(JSON.stringify(p.cfg)));
-  syncUI(); syncLabels(); render();
-  $("ctlgrid").classList.add("locked");
-  $("unlockBtn").textContent = "Personalizar los filtros";
-  $("unlockBtn").classList.remove("active");
-  $("presets").querySelectorAll(".preset").forEach(b =>
-    b.setAttribute("aria-pressed", b.dataset.preset === id ? "true" : "false"));
+  syncUI(); syncLabels(); syncPresetUI(); render();
 }
 
 function clearPreset() {
   state.preset = null;
-  $("ctlgrid").classList.remove("locked");
-  $("unlockBtn").textContent = "Usando filtros personalizados";
-  $("unlockBtn").classList.add("active");
-  $("presets").querySelectorAll(".preset").forEach(b =>
-    b.setAttribute("aria-pressed", "false"));
+  state.custom = true;
+  syncPresetUI();
 }
 
 function syncUI() {
@@ -1262,15 +1673,19 @@ $("presets").addEventListener("click", ev => {
 
 /* ── exportar e importar vistos ──────────────────────────────────────── */
 $("exportBtn").addEventListener("click", () => {
-  if (!seen.size) { $("exportBtn").textContent = "Nada que exportar"; setTimeout(() => { $("exportBtn").textContent = "Exportar vistos"; }, 1800); return; }
+  if (!seen.size) {
+    $("exportBtn").textContent = t("nothingExport");
+    setTimeout(() => { $("exportBtn").textContent = t("btnExport"); }, 1800);
+    return;
+  }
   const blob = new Blob([JSON.stringify({ v: 1, seen: [...seen], ts: new Date().toISOString() }, null, 2)],
     { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = url; a.download = "adventure-time-vistos.json"; document.body.appendChild(a);
+  a.href = url; a.download = t("exportFile"); document.body.appendChild(a);
   a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-  $("exportBtn").textContent = "Exportado (" + seen.size + ")";
-  setTimeout(() => { $("exportBtn").textContent = "Exportar vistos"; }, 2200);
+  $("exportBtn").textContent = t("exportedOk", { n: seen.size });
+  setTimeout(() => { $("exportBtn").textContent = t("btnExport"); }, 2200);
 });
 
 $("importBtn").addEventListener("click", () => $("importFile").click());
@@ -1285,14 +1700,78 @@ $("importFile").addEventListener("change", ev => {
       let added = 0;
       arr.forEach(id => { if (valid.has(id) && !seen.has(id)) { seen.add(id); added++; } });
       saveSeen(); render();
-      $("importBtn").textContent = "+" + added + " importados";
-    } catch { $("importBtn").textContent = "Fichero no válido"; }
-    setTimeout(() => { $("importBtn").textContent = "Importar vistos"; }, 2400);
+      $("importBtn").textContent = t("importedOk", { n: added });
+    } catch { $("importBtn").textContent = t("importBad"); }
+    setTimeout(() => { $("importBtn").textContent = t("btnImport"); }, 2400);
     ev.target.value = "";
   };
   r.readAsText(f);
 });
 
+/* ── idioma: textos estáticos, botones y arranque ─────────────────────── */
+function applyStatic() {
+  document.documentElement.lang = LANG;
+  document.title = t("docTitle");
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    el.innerHTML = t(el.dataset.i18nHtml);
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  });
+  document.querySelectorAll("#lang [data-lang]").forEach(b =>
+    b.setAttribute("aria-pressed", b.dataset.lang === LANG ? "true" : "false"));
+}
+
+function setLang(lang) {
+  if (lang !== "es" && lang !== "en") return;
+  LANG = lang;
+  try { localStorage.setItem(LANG_STORE, LANG); } catch { /* sin almacenamiento */ }
+  try {
+    const url = new URL(location.href);
+    url.searchParams.set("lang", LANG);
+    history.replaceState(null, "", url.toString());
+  } catch { /* file:// o sin historial: el idioma queda igualmente guardado */ }
+  /* render() reconstruye las 280 filas: guardamos qué había abierto cada uno */
+  const abiertos = new Set([...document.querySelectorAll('#list .ep[aria-expanded="true"]')]
+    .map(el => el.id));
+  const loreAbiertos = [...document.querySelectorAll('#list .loredetail[open]')].map(d => {
+    const ep = d.closest('.ep');
+    return [ep.id, [...ep.querySelectorAll('.loredetail')].indexOf(d)];
+  });
+  applyStatic();
+  syncLabels();
+  buildMap();
+  buildShields();
+  buildEras();
+  buildSources();
+  buildPresets();
+  syncUI();
+  render();
+  document.querySelectorAll('#list .ep').forEach(el =>
+    el.setAttribute('aria-expanded', abiertos.has(el.id) ? 'true' : 'false'));
+  loreAbiertos.forEach(([id, i]) => {
+    const d = document.getElementById(id)?.querySelectorAll('.loredetail')[i];
+    if (d) d.open = true;
+  });
+}
+
+$("lang").addEventListener("click", ev => {
+  const btn = ev.target.closest("[data-lang]");
+  if (btn) setLang(btn.dataset.lang);
+});
+
+LANG = savedLang();
+try { localStorage.setItem(LANG_STORE, LANG); } catch { /* sin almacenamiento */ }
+applyStatic();
 syncLabels();
+buildMap();
+buildShields();
+buildEras();
+buildSources();
+buildPresets();
+syncUI();
 render();
 </script>
